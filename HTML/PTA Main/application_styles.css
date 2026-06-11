@@ -1,0 +1,165 @@
+/* Reset default styles */
+body,
+html {
+    height: 100%;
+    margin: 0;
+    background: lightgrey;
+}
+
+/* Container styles */
+/* Container styles */
+.container {
+    position: relative;
+    max-width: calc(100% - 200px); /* Adjust width to leave space for the menu bar */
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-right: 200px; /* Extend right side to match the width of the menu bar */
+}
+
+
+/* Toolbar styles */
+.toolbar {
+    position: fixed;
+    /* Fix toolbar to the top */
+    top: 0;
+    /* Position at top of the screen */
+    right: 0;
+    /* Position at right of the screen */
+    display: flex;
+    justify-content: flex-end;
+    /* Align items to the right */
+    align-items: center;
+    height: 50px;
+    background: darkcyan;
+    padding: 0 20px;
+    /* Extend width to touch right side of menu bar */
+    width: calc(100% - 240px);
+    /* Subtracts menu bar width */
+}
+
+/* Sidebar menu styles */
+.menu-bar {
+    flex: 1;
+    /* Take remaining space */
+    width: 200px;
+    background: #333;
+    color: #fff;
+    overflow-y: auto;
+    /* Move to the left side */
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+}
+
+.menu-bar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-bar ul li {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.menu-bar ul li:hover {
+    background-color: #555;
+}
+
+.menu-bar button {
+    display: block;
+    width: 100%;
+    /* Make buttons same width as menu items */
+    text-align: left;
+    /* Align button text to the left */
+    padding: 10px 20px;
+    /* Adjust padding as needed */
+    background-color: #36454F;
+    color: white;
+}
+
+/* Content styles */
+.content {
+    /* Adjust margin to account for left sidebar */
+    margin-left: 200px;
+    flex: 1;
+    /* Take remaining space */
+    padding: 20px;
+}
+
+/* Additional styles for toolbar buttons */
+.toolbar button {
+    margin-left: 10px;
+    /* Add some space between buttons */
+    background-color: transparent;
+    /* Make buttons transparent */
+    border: none;
+    /* Remove default border */
+    color: #fff;
+    /* Inherit color from parent toolbar */
+    cursor: pointer;
+    height: 100%;
+    /* Match toolbar height */
+    padding: 0 10px;
+    /* Adjust padding if needed */
+}
+
+/* Form styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button[type="submit"] {
+    padding: 10px 20px;
+    background-color: #1abc9c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Table styles */
+.user-table-container {
+    overflow-x: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%; /* Adjust width as needed */
+}
+
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.user-table th,
+.user-table td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.user-table th {
+    background-color: #f2f2f2;
+}

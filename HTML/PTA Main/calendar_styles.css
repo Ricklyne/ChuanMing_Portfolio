@@ -1,0 +1,203 @@
+/* Reset default styles */
+body,
+html {
+    height: 100%;
+    margin: 0;
+    background: lightgrey;
+}
+
+/* Container styles */
+.container {
+    display: flex;
+    height: 100%;
+}
+
+/* Toolbar styles */
+.toolbar {
+    position: fixed;
+    /* Fix toolbar to the top */
+    top: 0;
+    /* Position at top of the screen */
+    right: 0;
+    /* Position at right of the screen */
+    display: flex;
+    justify-content: flex-end;
+    /* Align items to the right */
+    align-items: center;
+    height: 50px;
+    background: #78a9c4;
+    padding: 0 20px;
+    /* Extend width to touch right side of menu bar */
+    width: calc(100% - 200px);
+    /* Subtracts menu bar width */
+}
+
+/* Sidebar menu styles */
+.menu-bar {
+    width: 200px;
+    background: #333;
+    color: #fff;
+    overflow-y: auto;
+}
+
+.menu-bar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-bar ul li {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.menu-bar ul li:hover {
+    background-color: #555;
+}
+
+.menu-bar button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 20px;
+    background-color: #36454F;
+    color: white;
+}
+
+/* Content styles */
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+/* Additional styles for toolbar buttons */
+.toolbar button {
+    margin-left: 10px;
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    height: 100%;
+    padding: 0 10px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+.wrapper{
+  width: 450px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+.wrapper header{
+  display: flex;
+  align-items: center;
+  padding: 25px 30px 10px;
+  justify-content: space-between;
+}
+header .icons{
+  display: flex;
+}
+header .icons span{
+  height: 38px;
+  width: 38px;
+  margin: 0 1px;
+  cursor: pointer;
+  color: #878787;
+  text-align: center;
+  line-height: 38px;
+  font-size: 1.9rem;
+  user-select: none;
+  border-radius: 50%;
+}
+.icons span:last-child{
+  margin-right: -10px;
+}
+header .icons span:hover{
+  background: #f2f2f2;
+}
+header .current-date{
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+.calendar{
+  padding: 20px;
+}
+.calendar ul{
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  text-align: center;
+}
+.calendar .days{
+  margin-bottom: 20px;
+}
+.calendar li{
+  color: #333;
+  width: calc(100% / 7);
+  font-size: 1.07rem;
+}
+.calendar .weeks li{
+  font-weight: 500;
+  cursor: default;
+}
+.calendar .days li{
+  z-index: 1;
+  cursor: pointer;
+  position: relative;
+  margin-top: 30px;
+}
+.days li.inactive{
+  color: #aaa;
+}
+.days li.active{
+  color: #fff;
+}
+.days li::before{
+  position: absolute;
+  content: "";
+  left: 50%;
+  top: 50%;
+  height: 40px;
+  width: 40px;
+  z-index: -1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.days li.active::before{
+  background: #9B59B6;
+}
+.days li:not(.active):hover::before{
+  background: #f2f2f2;
+}
+
+.events-container {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f3f3f3;
+    border-radius: 10px;
+  }
+  
+  .events-list {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .events-list li {
+    margin-bottom: 10px;
+  }
+  
+  .event-date {
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .event-description {
+    color: #666;
+  }

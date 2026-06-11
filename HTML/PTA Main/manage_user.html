@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management</title>
+    <link rel="stylesheet" href="manageuser_styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="menu-bar">
+            <ul>
+                <li>
+                    <button id="manage-users">Manage Users</button>
+                </li>
+                <li>
+                    <button id="announcements">Announcements</button>
+                </li>
+                <li>
+                    <button id="pta-calendar">PTA Calendar</button>
+                </li>
+                <li>
+                    <button id="pta-applications">PTA applications</button>
+                </li>
+                <li>
+                    <button id="meeting-archives">Meeting Archives</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <div class="top-bar">
+                <div class="toolbar-container">
+                    <div class="toolbar">
+                        <button id="profile-button">Profile</button>
+                        <button id="logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="user-management">
+                <h2>User Management</h2>
+                <table id="userTable">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-userid="1">
+                            <td>1</td>
+                            <td>Amir Li</td>
+                            <td>AmirLi@test.com</td>
+                            <td>Admin</td>
+                            <td>Active</td>
+                            <td>
+                                <button class="edit-button" onclick="editUser(1)">Edit</button>
+                                <button class="delete-button" onclick="deleteUser(1)">Delete</button>
+                            </td>
+                        </tr>
+                        <tr data-userid="2">
+                            <td>2</td>
+                            <td>Adam Jo</td>
+                            <td>AdamJo@example.com</td>
+                            <td>User</td>
+                            <td>Active</td>
+                            <td>
+                                <button class="edit-button" onclick="editUser(2)">Edit</button>
+                                <button class="delete-button" onclick="deleteUser(2)">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button onclick="addUser()">Add User</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function editUser(userId) {
+            var userName = prompt("Enter new name:");
+            var userEmail = prompt("Enter new email:");
+            var userRole = prompt("Enter new role:");
+            var userStatus = prompt("Enter new status:");
+
+            var userRow = document.querySelector(`tr[data-userid="${userId}"]`);
+            userRow.cells[1].innerText = userName;
+            userRow.cells[2].innerText = userEmail;
+            userRow.cells[3].innerText = userRole;
+            userRow.cells[4].innerText = userStatus;
+
+            console.log("Editing user with ID: " + userId);
+        }
+
+        function deleteUser(userId) {
+            if (confirm("Are you sure you want to delete this user?")) {
+                var userRow = document.querySelector(`tr[data-userid="${userId}"]`);
+                userRow.remove();
+
+                console.log("Deleting user with ID: " + userId);
+            }
+        }
+
+        function addUser() {
+			var userId = prompt("Enter userId:");
+            var userName = prompt("Enter user name:");
+            var userEmail = prompt("Enter user email:");
+            var userRole = prompt("Enter user role:");
+            var userStatus = prompt("Enter user status:");
+
+
+            var newUserRow = document.createElement('tr');
+            newUserRow.setAttribute('data-userid', userId);
+            newUserRow.innerHTML = `
+                <td>${userId}</td>
+                <td>${userName}</td>
+                <td>${userEmail}</td>
+                <td>${userRole}</td>
+                <td>${userStatus}</td>
+                <td>
+                    <button class="edit-button" onclick="editUser(${userId})">Edit</button>
+                    <button class="delete-button" onclick="deleteUser(${userId})">Delete</button>
+                </td>
+            `;
+
+            var tableBody = document.querySelector('tbody');
+            tableBody.appendChild(newUserRow);
+
+            console.log("Adding a new user");
+        }
+
+        document.getElementById('announcements').addEventListener('click', function () {
+            window.location.href = 'a_announcement.html';
+        });
+
+        document.getElementById('pta-calendar').addEventListener('click', function () {
+            window.location.href = 'a_calendar.html';
+        });
+
+        document.getElementById('pta-applications').addEventListener('click', function () {
+            window.location.href = 'application.html';
+        });
+
+        document.getElementById('meeting-archives').addEventListener('click', function () {
+            window.location.href = 'a_archive.html';
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+# Ignore general IDE/build files
+*.iml
+.vscode/
+target/
+
+# Ignore larger dependencies that can be re-generated
+node_modules/
+package-lock.json
+
+# Ignore large data dumps if they aren't needed for the repo
+data/temp_processed_file.csv

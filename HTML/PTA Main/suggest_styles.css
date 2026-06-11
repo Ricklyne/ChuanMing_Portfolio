@@ -1,0 +1,124 @@
+/* Reset default styles */
+body,
+html {
+    height: 100%;
+    margin: 0;
+    background: lightgrey;
+}
+
+/* Container styles */
+.container {
+    display: flex;
+    height: 100%;
+}
+
+/* Sidebar menu styles */
+.menu-bar {
+    width: 200px;
+    background: #333;
+    color: #fff;
+    overflow-y: auto;
+}
+
+.menu-bar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-bar ul li {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.menu-bar ul li:hover {
+    background-color: #555;
+}
+
+.menu-bar button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 20px;
+    background-color: #36454F;
+    color: white;
+}
+
+/* Content styles */
+.content {
+    flex: 1;
+    padding: 20px;
+}
+
+.toolbar {
+    position: fixed;
+    /* Fix toolbar to the top */
+    top: 0;
+    /* Position at top of the screen */
+    right: 0;
+    /* Position at right of the screen */
+    display: flex;
+    justify-content: flex-end;
+    /* Align items to the right */
+    align-items: center;
+    height: 50px;
+    background: #78a9c4;
+    padding: 0 20px;
+    /* Extend width to touch right side of menu bar */
+    width: calc(100% - 240px);
+    /* Subtracts menu bar width */
+}
+
+
+/* Toolbar container styles */
+.toolbar-container {
+    margin-left: auto;
+}
+
+/* Additional styles for toolbar buttons */
+.toolbar button {
+    margin-left: 10px;
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    height: 100%;
+    padding: 0 10px;
+}
+
+/* Suggestion form styles */
+.suggestion-form {
+    padding-top: 50px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.suggestion-form h2 {
+    margin-bottom: 20px;
+}
+
+.suggestion-form input[type="text"],
+.suggestion-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.suggestion-form textarea {
+    height: 200px;
+}
+
+.suggestion-form input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.suggestion-form input[type="submit"]:hover {
+    background-color: #45a049;
+}

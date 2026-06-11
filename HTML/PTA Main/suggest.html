@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suggestion Page</title>
+    <link rel="stylesheet" href="suggest_styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="menu-bar">
+            <ul>
+                <li><button id="student-info">Students</button></li>
+                <li><button id="announcements">Announcements</button></li>
+                <li><button id="pta-calendar">PTA Calendar</button></li>
+                <li><button id="activity-suggestions">Suggest Activities</button></li>
+                <li><button id="meeting-archives">Meeting Archives</button></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <div class="top-bar">
+                <div class="toolbar-container">
+                    <div class="toolbar">
+                        <button id="profile-button">Profile</button>
+                        <button id="logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="suggestion-form">
+                <h2>Suggest Activity</h2>
+                <form action="#" method="post">
+                    <input type="text" name="title" placeholder="Title" required>
+                    <textarea name="description" placeholder="Description" required></textarea>
+                    <input type="submit" value="Submit">
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

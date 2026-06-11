@@ -1,0 +1,65 @@
+body, html {
+    height: 100%;
+    margin: 0;
+  }
+  
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: lightgrey;
+  }
+  
+  .register-switch {
+    /* New styles to position the button on top */
+    position: absolute;
+    top: 20px; /* Adjust top margin as needed */
+    left: 20px; /* Adjust left margin as needed */
+    /* Ensure z-index is higher than content so it appears on top */
+    z-index: 1;
+  }
+  
+  .content {
+    width: 500px; /* Adjust the width as needed */
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .content h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .form-group input {
+    width: 100%;
+    padding: 15px 0px; /* Adjust padding as needed */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  input[type="submit"]:hover {
+    background-color: #45a049;
+  }
+  

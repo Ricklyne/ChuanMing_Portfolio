@@ -1,0 +1,130 @@
+/* Reset default styles */
+body,
+html {
+    height: 100%;
+    margin: 0;
+    background: lightgrey;
+}
+
+/* Container styles */
+.container {
+    display: flex;
+    height: 100%;
+    
+}
+
+/* Toolbar styles */
+.toolbar {
+    position: fixed;
+    /* Fix toolbar to the top */
+    top: 0;
+    /* Position at top of the screen */
+    right: 0;
+    /* Position at right of the screen */
+    display: flex;
+    justify-content: flex-end;
+    /* Align items to the right */
+    align-items: center;
+    height: 50px;
+    background: darkcyan;
+    padding: 0 20px;
+    /* Extend width to touch right side of menu bar */
+    width: calc(100% - 240px);
+    /* Subtracts menu bar width */
+}
+
+/* Sidebar menu styles */
+.menu-bar {
+    flex: 1;
+    /* Take remaining space */
+    width: 200px;
+    background: #333;
+    color: #fff;
+    overflow-y: auto;
+    /* Move to the left side */
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+}
+
+.menu-bar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-bar ul li {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.menu-bar ul li:hover {
+    background-color: #555;
+}
+
+.menu-bar button {
+    display: block;
+    width: 100%;
+    /* Make buttons same width as menu items */
+    text-align: left;
+    /* Align button text to the left */
+    padding: 10px 20px;
+    /* Adjust padding as needed */
+    background-color: #36454F;
+    color: white;
+}
+
+/* Content styles */
+.content {
+    /* Adjust margin to account for left sidebar */
+    margin-left: 200px;
+    flex: 1;
+    /* Take remaining space */
+    padding: 20px;
+}
+
+/* Additional styles for toolbar buttons */
+.toolbar button {
+    margin-left: 10px;
+    /* Add some space between buttons */
+    background-color: transparent;
+    /* Make buttons transparent */
+    border: none;
+    /* Remove default border */
+    color: #fff;
+    /* Inherit color from parent toolbar */
+    cursor: pointer;
+    height: 100%;
+    /* Match toolbar height */
+    padding: 0 10px;
+    /* Adjust padding if needed */
+}
+
+.poster-container {
+    display: flex;
+    flex-wrap: wrap;
+    /* Enable wrapping posters to multiple lines */
+    justify-content: space-evenly;
+    /* Distribute posters evenly */
+    margin-top: 200px;
+    /* Adjust as needed */
+    margin-right: 25%;
+    width: 50%;
+    /* Adjust as needed */
+}
+
+.poster-container img {
+    width: 200px;
+    /* Adjust width of each poster */
+    height: 150px;
+    /* Adjust height of each poster */
+    opacity: 1;
+    /* Make placeholder slightly transparent */
+    border: 1px solid #ddd;
+    /* Add a border */
+    margin: 10px;
+    width: 100%; /* Increase width, adjust as needed */
+    height: 100%; /* Increase height, adjust as needed */
+    /* Add spacing between posters */
+}

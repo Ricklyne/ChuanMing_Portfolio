@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Menu</title>
+    <link rel="stylesheet" href="application_styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="menu-bar">
+           <ul>
+                <li>
+                    <button id="manage-users">Manage Users</button>
+                </li>
+                <li>
+                    <button id="announcements">Announcements</button>
+                </li>
+                <li>
+                    <button id="pta-calendar">PTA Calendar</button>
+                </li>
+                <li>
+                    <button id="pta-applications">PTA applications</button>
+                </li>
+                <li>
+                    <button id="meeting-archives">Meeting Archives</button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <div class="top-bar">
+                <div class="toolbar-container">
+                    <div class="toolbar">
+                        <button id="profile-button">Profile</button>
+                        <button id="logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="table-container">
+                <h2>Application approvals</h2>
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th>IC</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>123456789</td>
+                            <td>user1@example.com</td>
+                            <td>
+                                <details>
+                                    <summary>Approved</summary>
+                                    <ul>
+                                    </ul>
+                                </details>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>987654321</td>
+                            <td>user2@example.com</td>
+                            <td>
+                                <details>
+                                    <summary>Waiting</summary>
+                                    <ul>
+										<li onclick="setStatus(this, 'Approved')">Approved</li>
+                                        <li onclick="setStatus(this, 'Denied')">Denied</li>
+                                    </ul>
+                                </details>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>456789123</td>
+                            <td>user3@example.com</td>
+                            <td>
+                                <details>
+                                    <summary>Waiting</summary>
+                                    <ul>
+                                        <li onclick="setStatus(this, 'Approved')">Approved</li>
+                                        <li onclick="setStatus(this, 'Denied')">Denied</li>
+                                    </ul>
+                                </details>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('manage-users').addEventListener('click', function () {
+            window.location.href = 'manage_user.html';
+        });
+
+        document.getElementById('announcements').addEventListener('click', function () {
+            window.location.href = 'a_announcement.html';
+        });
+
+        document.getElementById('pta-calendar').addEventListener('click', function () {
+            window.location.href = 'a_calendar.html';
+        });
+
+        document.getElementById('pta-applications').addEventListener('click', function () {
+            window.location.href = 'application.html';
+        });
+
+        document.getElementById('meeting-archives').addEventListener('click', function () {
+            window.location.href = 'a_archive.html';
+        });
+
+        function setStatus(element, status) {
+            // Check if the status is already "Approved" or "Denied"
+            var currentStatus = element.parentElement.parentElement.querySelector('summary').innerText;
+            if (currentStatus === "Approved" || currentStatus === "Denied") {
+                alert("Cannot change status further.");
+                return;
+            }
+            
+            // Update the summary text
+            element.parentElement.parentElement.querySelector('summary').innerText = status;
+            // Close the details element
+            element.parentElement.parentElement.removeAttribute('open');
+            // Remove the options to choose status
+            var options = element.parentElement.parentElement.querySelectorAll('ul li');
+            options.forEach(function(option) {
+                option.remove();
+            });
+        }
+    </script>
+
+</body>
+
+</html>

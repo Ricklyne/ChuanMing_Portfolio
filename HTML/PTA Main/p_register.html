@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parent Register</title>
+  <link rel="stylesheet" href="pregister_styles.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="register-switch">
+    <button onclick="switchToTeacherRegister()">Switch to Teacher Register</button>
+  </div>
+
+  <div class="content">
+    <h2>Parent Registration</h2>
+    <form action="/parent_register" method="post">
+      <div class="form-group">
+        <label for="ic">IC:</label>
+        <input type="text" id="ic" name="ic" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label for="child-ic">Child IC:</label>
+        <input type="text" id="child-ic" name="child_ic" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <div class="form-group">
+        <label for="confirm-password">Confirm Password:</label>
+        <input type="password" id="confirm-password" name="confirm-password" required>
+      </div>
+      <input type="submit" value="Register">
+    </form>
+  </div>
+</div>
+
+<script>
+  function switchToTeacherRegister() {
+    window.location.href = "t_register.html";
+  }
+</script>
+<script src="register.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="alogin_styles.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="content">
+        <div class="image-container">
+            <img src="welcome.png" alt="Welcome Image">
+        </div>
+
+        <div class="login-form-container">
+            <div class="login-form">
+                <h2>Administrator Login</h2>
+                <form action="/login" method="post">
+                    <input type="text" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="submit" value="Login">
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script> document.getElementById('loginForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    
+    var email = document.getElementsByName('email')[0].value;
+    var password = document.getElementsByName('password')[0].value;
+    
+    //NOTE!!! Dummy authentication, change to the proper authentication when available
+    //TODO parent login redirects to parent page. Teacher login redirects to Teacher page
+    if (email === 'admin@admin.com' && password === 'adminpass') {
+      alert('Login Successful');
+    } else {
+      alert('Invalid email or password');
+    }
+  });</script>
+
+</body>
+</html>
